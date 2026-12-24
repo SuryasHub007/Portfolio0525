@@ -1,142 +1,16 @@
-.projects-section {
-  padding: 80px 20px;
-  background: var(--bg2);
-  color: var(--text);
-  text-align: center;
-}
-
-/* Section Title */
-.section-title {
-  font-size: 36px;
-  font-weight: 800;
-  margin-bottom: 15px;
-  color: var(--text);
-}
-
-.section-title::after {
-  content: "";
-  width: 80px;
-  height: 4px;
-  background: var(--primary);
-  display: block;
-  margin: 10px auto 0;
-  border-radius: 10px;
-}
-
-/* Grid Layout */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 35px;
-  margin-top: 50px;
-}
-
-/* Project Card */
-.project-card {
-  background: var(--card-bg);
-  padding: 20px;
-  border-radius: 16px;
-  transition: all 0.35s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.project-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(0, 94, 255, 0.15),
-    transparent
-  );
-  opacity: 0;
-  transition: 0.35s;
-}
-
-.project-card:hover::before {
-  opacity: 1;
-}
-
-.project-card:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 20px 40px rgba(0, 94, 255, 0.25);
-}
-
-/* Project Image */
-.project-image {
-  width: 20%;
-  height: 10px;
-  border-radius: 12px;
-  object-fit: cover;
-  margin-bottom: 18px;
-  transition: transform 0.4s ease;
-}
-
-.project-card:hover .project-image {
-  transform: scale(1.05);
-}
-
-/* Project Title */
-.project-title {
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 6px;
-  color: var(--text);
-}
-
-/* Tech Stack */
-.project-tech {
-  font-size: 14px;
-  color: var(--primary);
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-
-/* Description */
-.project-desc {
-  font-size: 14px;
-  color: var(--text-light);
-  line-height: 1.6;
-  margin-bottom: 18px;
-}
-
-/* Button */
-.project-btn {
-  display: inline-block;
-  padding: 10px 22px;
-  background: linear-gradient(135deg, var(--primary), #005eff);
-  color: #fff;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
-  transition: 0.3s ease;
-}
-
-.project-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 94, 255, 0.5);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .section-title {
-    font-size: 30px;
-  }
-
-  .project-image {
-    height: 170px;
-  }
-}
-
-@media (max-width: 480px) {
-  .project-image {
-    height: 150px;
-  }
-
-  .project-card {
-    padding: 16px;
-  }
-}
+.projects-section { background: #fff; }
+.project-heading { display: flex; justify-content: space-between; }
+.projects-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+.project-card { min-height: 330px; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 18px; background: #fbfbfe; overflow: hidden; transition: .25s; }
+.project-card:hover { transform: translateY(-6px); box-shadow: 0 22px 48px rgba(69,69,105,.10); }
+.project-top { min-height: 110px; display: flex; align-items: flex-start; justify-content: space-between; padding: 24px; background: linear-gradient(135deg,#f1efff,#edf3ff); }
+.project-top > span { color: #aaa4c7; font-family: Georgia, serif; font-size: 34px; }
+.project-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.project-tags small { padding: 7px 9px; border: 1px solid rgba(104,87,217,.12); border-radius: 20px; background: rgba(255,255,255,.75); color: #6960a2; font-size: 10px; font-weight: 800; }
+.project-body { flex: 1; display: flex; flex-direction: column; padding: 26px 28px 28px; }
+.project-body h3 { margin: 0 0 12px; color: var(--ink); font-size: 24px; }
+.project-body p { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.72; }
+.project-body a { margin-top: auto; color: var(--purple); text-decoration: none; font-size: 13px; font-weight: 850; }
+.project-body a span { display: inline-block; margin-left: 6px; transition: transform .2s; }
+.project-body a:hover span { transform: translate(3px,-3px); }
+@media (max-width: 760px) { .projects-grid { grid-template-columns: 1fr; } }

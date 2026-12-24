@@ -1,59 +1,43 @@
 import React from "react";
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
-import { Typewriter } from "react-simple-typewriter";
+import { FaGithub, FaLinkedin, FaArrowDown } from "react-icons/fa";
+import { HiOutlineMail } from "react-icons/hi";
 import "./Header.css";
+import profileImg from "../assets/ss.jpg";
 
-const Header = () => {
-  return (
-    <header className="hero">
-      <div className="hero-container center">
-
-        <h1 className="hero-name">
-          Surya <span>Sankar</span> Paramasivam
+const Header = () => (
+  <header id="home" className="hero">
+    <div className="hero-grid">
+      <div className="hero-copy">
+        <p className="availability"><span /> Available for opportunities</p>
+        <h1>
+          <span className="name-line"><span className="name-gold">Surya</span> <em className="name-sankar">Sankar</em></span>
+          <span className="name-line"><em className="name-paramasivam">Paramasivam</em></span>
         </h1>
-
-        <h2 className="hero-role">
-          <Typewriter
-            words={[
-              "Full Stack Developer",
-              "Web Developer",
-              "App Developer",
-              "Photographer",
-              "Figma Designer"
-            ]}
-            loop={0}           // infinite loop
-            cursor
-            cursorStyle="<"
-            typeSpeed={80}
-            deleteSpeed={50}
-            delaySpeed={1500}
-          />
-        </h2>
-
+        <p className="hero-role">Web Developer · Full Stack Developer · MCA Graduate</p>
         <p className="hero-desc">
-          I’m Surya Sankar, actively looking for opportunities where I can leverage my existing skills while continuously learning new technologies. I’m eager to work on challenging projects, collaborate with a dynamic team, and create meaningful impact through my work.
+          I’m Surya Sankar Paramasivam, a full stack developer specializing in React, React Native,
+          Node.js, and .NET. I build scalable web and mobile experiences that feel fast,
+          purposeful, and easy to use.
         </p>
-
-        <div className="hero-buttons">
-          <a href="#contact" className="btn primary">Hire Me</a>
-          <a href="#projects" className="btn outline">View Projects</a>
+        <div className="hero-actions">
+          <a href="#projects" className="btn primary">Explore my work <FaArrowDown /></a>
+          <a href="mailto:suryasankarsivam786@gmail.com" className="btn secondary"><HiOutlineMail /> Email me</a>
         </div>
-
         <div className="hero-social">
-          <a href="https://github.com/SuryasHub007" target="_blank" rel="noreferrer">
-            <FaGithub />
-          </a>
-          <a href="https://www.linkedin.com/in/surya-sankar-paramasivam-85a8a5254/" target="_blank" rel="noreferrer">
-            <FaLinkedin />
-          </a>
-          <a href="https://twitter.com/yourusername" target="_blank" rel="noreferrer">
-            <FaTwitter />
-          </a>
+          <a href="https://github.com/SuryasHub007" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
+          <a href="https://www.linkedin.com/in/surya-sankar-paramasivam-85a8a5254/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
         </div>
-
       </div>
-    </header>
-  );
-};
+      <div className="hero-visual" aria-label="Portrait of Surya Sankar">
+        <div className="portrait-frame">
+          <div className="portrait-ring" />
+          <img src={profileImg} alt="Surya Sankar Paramasivam" />
+        </div>
+        <div className="floating-card card-one"><strong>2+</strong><span>Years of<br />experience</span></div>
+        <div className="floating-card card-two"><strong>5+</strong><span>Featured<br />projects</span></div>
+      </div>
+    </div>
+  </header>
+);
 
 export default Header;

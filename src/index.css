@@ -1,0 +1,22 @@
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f7f8fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #172033;
+  --muted: #68738a;
+  --purple: #6857d9;
+  --purple-dark: #513ec1;
+  --blue: #4c84ff;
+  --line: #e7e9f2;
+  --surface: #ffffff;
+  --soft: #f7f8fc;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; min-width: 320px; background: var(--soft); }
+button, input, textarea { font: inherit; }
+a { color: inherit; }
+::selection { background: #dcd7ff; color: #332d75; }
