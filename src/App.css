@@ -1,16 +1,38 @@
-:root {
-  --primary: #3b82f6;
-  --bg: #0F172A;
-  --bg2: #111827;
-  --card-bg: #1f2937;
-  --text: #ffffff;
-  --text-light: #9ca3af;
+.portfolio { overflow: hidden; }
+.section { padding: 112px 24px; }
+.section-shell { max-width: 1180px; margin: 0 auto; }
+.section-heading { margin-bottom: 52px; }
+.section-heading h2, .about-text h2, .contact-copy h2 {
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -3px;
 }
+.eyebrow {
+  margin: 0;
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+}
+.experience-section { background: #fff; }
+.timeline { position: relative; margin-left: 7px; }
+.timeline::before { content: ""; position: absolute; left: 128px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+.timeline-item { position: relative; display: grid; grid-template-columns: 128px 1fr; gap: 38px; padding: 0 0 38px; }
+.timeline-marker { position: absolute; left: 123px; top: 8px; width: 11px; height: 11px; border: 3px solid #fff; border-radius: 50%; background: var(--purple); box-shadow: 0 0 0 1px var(--purple); }
+.timeline-period { padding-top: 3px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.timeline-card { padding: 28px 32px; border: 1px solid var(--line); border-radius: 18px; background: #fbfbfe; }
+.timeline-card h3 { margin: 5px 0 8px; font-size: 21px; }
+.timeline-card p { margin: 0; color: var(--muted); line-height: 1.7; }
+.timeline-company { color: var(--purple) !important; font-size: 13px; font-weight: 800; }
 
-.light {
-  --bg: #f4f4f4;
-  --bg2: #ffffff;
-  --card-bg: #e4e4e4;
-  --text: #111;
-  --text-light: #444;
+@media (max-width: 760px) {
+  .section { padding: 82px 20px; }
+  .section-heading h2, .about-text h2, .contact-copy h2 { letter-spacing: -1.8px; }
+  .timeline::before { left: 7px; }
+  .timeline-marker { left: 2px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 12px; padding-left: 30px; }
+  .timeline-card { padding: 22px; }
 }

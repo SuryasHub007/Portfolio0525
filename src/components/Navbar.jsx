@@ -4,56 +4,52 @@ import "./Navbar.css";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const snowballs = [
+    [4, 4, 2.1], [9, 11, 3.4], [14, 8, 2.7], [18, 14, 4.1],
+    [24, 5, 2.4], [29, 12, 3.8], [36, 7, 2.3], [42, 15, 4.6],
+    [48, 4, 3.1], [54, 10, 2.5], [60, 6, 4.3], [66, 13, 2.8],
+    [72, 8, 3.6], [78, 4, 2.2], [84, 13, 4.8], [91, 7, 3.2],
+    [96, 11, 2.6],
+  ];
 
   return (
     <nav className="navbar">
-      {/* Snow Animation */}
-      <div className="snow-container">
-        {Array.from({ length: 50 }).map((_, i) => (
+      <div className="snow-layer" aria-hidden="true">
+        {snowballs.map(([left, delay, duration], index) => (
           <span
-            key={i}
-            className="snow"
+            key={index}
             style={{
-              left: `${Math.random() * 100}%`,
-              animationDuration: `${5 + Math.random() * 10}s`,
-              animationDelay: `${Math.random() * 5}s`,
+              "--left": `${left}%`,
+              "--delay": `-${delay}s`,
+              "--duration": `${duration + 5}s`,
+              "--size": `${4 + (index % 4)}px`,
             }}
-          ></span>
+          />
         ))}
       </div>
-
       <div className="nav-container">
-        {/* Logo */}
         <a href="#home" className="nav-logo">
-          PSS<span>.</span>
+          P. Surya <span>Sankar</span>
         </a>
-
-        {/* Desktop Menu */}
         <ul className="nav-menu">
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li>
-            <a href="#contact" className="nav-btn">Contact</a>
-          </li>
+          <li><a href="#contact" className="nav-btn">Let's talk</a></li>
         </ul>
-
-        {/* Mobile Toggle */}
-        <div className="menu-icon" onClick={() => setOpen(!open)}>
+        <button className="menu-icon" type="button" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>
           {open ? <FaTimes /> : <FaBars />}
-        </div>
+        </button>
       </div>
-
-      {/* Mobile Menu */}
       <ul className={`mobile-menu ${open ? "show" : ""}`}>
         <li onClick={() => setOpen(false)}><a href="#home">Home</a></li>
         <li onClick={() => setOpen(false)}><a href="#about">About</a></li>
         <li onClick={() => setOpen(false)}><a href="#skills">Skills</a></li>
+        <li onClick={() => setOpen(false)}><a href="#experience">Experience</a></li>
         <li onClick={() => setOpen(false)}><a href="#projects">Projects</a></li>
-        <li onClick={() => setOpen(false)}>
-          <a href="#contact" className="mobile-btn">Contact</a>
-        </li>
+        <li onClick={() => setOpen(false)}><a href="#contact" className="mobile-btn">Let's talk</a></li>
       </ul>
     </nav>
   );
